@@ -1,0 +1,53 @@
+<%- include('partials/header.ejs')  %> 
+
+    <!-- content -->
+    <main class="py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card">
+                <div class="card-header card-title">
+                  <div class="d-flex align-items-center">
+                    <h2 class="mb-0">500 error</h2>
+                   
+                  </div>
+                </div>
+              <div class="card-body">
+             <% if(massage) {%>
+                <h1> <%=massage  %></h1>
+             <% }else {%>
+                <h1><%= internal server error %></h1>
+             <% }%>
+
+
+
+                
+
+                <nav>
+                  <ul class="pagination justify-content-center">
+                    <% let disableClass = hasPrevPage ? "" : "disabled" %>
+                    <li class="page-item <%= disableClass %>">
+                      <a class="page-link" href="/?page=<%= prevPage %>">Previous</a>
+                    </li>
+
+                    <% for(let i=1; i <= totalPages; i++){
+                      
+                      let activeClass = currentPage == i ? "active" : ""
+                      
+                      %>
+                     <li class="page-item <%= activeClass %>"><a class="page-link" href="/?page=<%= i %>"><%= i %></a></li>
+                    <% } %>
+
+                    <% let disableClass2 = hasNextPage ? "" : "disabled" %>
+                    <li class="page-item <%= disableClass2 %>">
+                      <a class="page-link" href="/?page=<%= nextPage %>">Next</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <%- include('partials/footer.ejs')  %> 
